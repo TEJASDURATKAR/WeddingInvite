@@ -1,0 +1,164 @@
+/* ===============================
+   WEDDING NAVBAR – LUXURY STYLE
+================================ */
+.wedding-navbar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(183, 110, 121, 0.15);
+  transition: all 0.35s ease;
+  z-index: 999;
+}
+
+/* Sticky scroll effect (optional JS) */
+.wedding-navbar.scrolled {
+  padding: 10px 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ===============================
+   BRAND LOGO
+================================ */
+.brand-logo {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #b76e79;
+  white-space: nowrap;
+  position: relative;
+}
+
+.brand-logo span {
+  color: #6a0572;
+}
+
+/* Subtle shine */
+.brand-logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg, #b76e79, #6a0572);
+  border-radius: 10px;
+  opacity: 0.6;
+}
+
+/* ===============================
+   NAV LINKS
+================================ */
+.nav-link {
+  margin: 0 14px;
+  font-weight: 500;
+  color: #444 !important;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Underline animation */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #b76e79, #6a0572);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover {
+  color: #b76e79 !important;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Active link */
+.nav-link.active {
+  color: #6a0572 !important;
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ===============================
+   RSVP BUTTON – HERO ELEMENT
+================================ */
+.rsvp-btn {
+  background: linear-gradient(135deg, #b76e79, #6a0572);
+  color: white !important;
+  padding: 9px 24px;
+  border-radius: 40px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 22px rgba(183, 110, 121, 0.35);
+  transition: all 0.35s ease;
+}
+
+.rsvp-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 35px rgba(183, 110, 121, 0.45);
+}
+
+/* ===============================
+   MOBILE MENU ICON
+================================ */
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* ===============================
+   MOBILE VIEW
+================================ */
+@media (max-width: 991px) {
+  .wedding-navbar {
+    padding: 12px 15px;
+  }
+
+  .navbar-collapse {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    margin-top: 15px;
+    padding: 18px 0;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-link {
+    margin: 12px 0;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .nav-link::after {
+    bottom: -4px;
+  }
+
+  .rsvp-btn {
+    display: inline-block;
+    margin: 12px auto 5px;
+  }
+}
+
+/* ===============================
+   SMALL DEVICES
+================================ */
+@media (max-width: 480px) {
+  .brand-logo {
+    font-size: 23px;
+  }
+
+  .nav-link {
+    font-size: 15px;
+  }
+}

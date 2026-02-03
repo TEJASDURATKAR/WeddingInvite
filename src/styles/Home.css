@@ -1,0 +1,485 @@
+/* ===============================
+   ROOT COLORS (Luxury Wedding Palette)
+================================ */
+:root {
+  --primary: #5b0f63;        /* Deep Royal Purple */
+  --secondary: #b76e79;      /* Rose Gold */
+  --accent: #ffe1ea;         /* Blush Pink */
+  --light-bg: #fff6f9;       /* Soft Blush White */
+  --ivory: #fffdf9;          /* Premium Ivory */
+  --lavender: #f4f0fb;       /* Soft Lavender */
+  --muted-text: #555;
+  --dark-overlay: rgba(0,0,0,0.5);
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 90px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* desktop */
+}
+
+/* dark overlay */
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  text-align: center;
+}
+
+/* ===============================
+   COMMON SECTION TITLE
+================================ */
+.section-title {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 30px;
+  color: var(--primary);
+  font-weight: 700;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  display: block;
+  margin: 15px auto 0;
+  border-radius: 10px;
+}
+
+/* ===============================
+   WELCOME SECTION (Soft Blush)
+================================ */
+.welcome-section {
+  padding: 110px 20px;
+  background: linear-gradient(180deg, var(--light-bg), #ffffff);
+  text-align: center;
+}
+
+.welcome-text {
+  max-width: 720px;
+  margin: auto;
+  font-size: 18px;
+  color: var(--muted-text);
+  line-height: 1.9;
+}
+
+
+/* ===============================
+   COUPLE SECTION (ROMANTIC STORY)
+================================ */
+.couple-section {
+  padding: 120px 20px;
+  background:
+    radial-gradient(circle at top left, #f6e9ff 0%, transparent 45%),
+    radial-gradient(circle at bottom right, #fff0f6 0%, transparent 45%),
+    linear-gradient(180deg, var(--lavender), var(--ivory));
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft floating glow */
+.couple-section::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(183,110,121,0.25), transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(120px);
+  animation: floatGlow 10s ease-in-out infinite alternate;
+}
+
+/* content above glow */
+.couple-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===============================
+   COUPLE CARD FEEL
+================================ */
+.couple-section .col-md-6 {
+  padding: 40px 30px;
+  border-radius: 28px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.85), rgba(245,240,255,0.85));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 15px 30px rgba(0,0,0,0.12);
+
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s ease;
+
+  animation: coupleReveal 1s ease forwards;
+  opacity: 0;
+}
+
+/* stagger animation */
+.couple-section .col-md-6:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.couple-section .col-md-6:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+/* hover elegance */
+.couple-section .col-md-6:hover {
+  transform: translateY(-14px) scale(1.04);
+  box-shadow:
+    0 35px 70px rgba(183,110,121,0.35);
+}
+
+/* ===============================
+   TEXT STYLING
+================================ */
+.couple-name {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  color: var(--secondary);
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.couple-text {
+  font-size: clamp(15px, 2.5vw, 18px);
+  color: var(--muted-text);
+  line-height: 1.9;
+}
+
+/* ===============================
+   MOBILE OPTIMIZATION
+================================ */
+@media (max-width: 768px) {
+  .couple-section {
+    padding: 90px 15px;
+  }
+
+  .couple-section .col-md-6 {
+    margin-bottom: 30px;
+    padding: 30px 22px;
+  }
+
+  .couple-section::before {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+@keyframes coupleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatGlow {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+
+/* ===============================
+   EVENTS PREVIEW (TRENDING LUXURY)
+================================ */
+.events-preview {
+  padding: 120px 20px;
+  background:
+    radial-gradient(circle at top, #f7e9f2 0%, transparent 40%),
+    linear-gradient(180deg, var(--ivory), #ffffff);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle floating background glow */
+.events-preview::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(183,110,121,0.25), transparent 70%);
+  transform: translateX(-50%);
+  filter: blur(90px);
+  z-index: 0;
+}
+
+.events-preview > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===============================
+   EVENT CARD (GLASS + FLOAT)
+================================ */
+.event-card {
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 26px;
+  padding: 30px 25px;
+  margin-bottom: 30px;
+
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.9), rgba(245,241,251,0.85));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.12),
+    inset 0 0 0 rgba(255,255,255,0);
+
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s ease,
+    background 0.55s ease;
+
+  animation: cardReveal 0.9s ease forwards;
+  opacity: 0;
+}
+
+/* stagger animation */
+.event-card:nth-child(1) { animation-delay: 0.2s; }
+.event-card:nth-child(2) { animation-delay: 0.4s; }
+.event-card:nth-child(3) { animation-delay: 0.6s; }
+.event-card:nth-child(4) { animation-delay: 0.8s; }
+
+/* ===============================
+   HOVER MAGIC ✨
+================================ */
+.event-card:hover {
+  transform: translateY(-20px) scale(1.06);
+  box-shadow:
+    0 40px 80px rgba(183,110,121,0.35),
+    inset 0 0 0 1px rgba(255,214,224,0.6);
+
+  background:
+    linear-gradient(145deg, #ffffff, #f9edf4);
+}
+
+/* shimmer line on hover */
+.event-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,214,224,0.6),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.event-card:hover::after {
+  opacity: 1;
+}
+
+/* ===============================
+   CARD TEXT
+================================ */
+.event-card .card-title {
+  font-size: 22px;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.event-card p {
+  font-size: 16px;
+  color: var(--muted-text);
+  line-height: 1.7;
+}
+
+/* ===============================
+   REVEAL ANIMATION
+================================ */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===============================
+   CTA SECTION (Royal Finish)
+================================ */
+.cta-section {
+  padding: 120px 20px;
+  background: linear-gradient(135deg, #7a1c82, #4b0a52);
+  color: #fff;
+  text-align: center;
+}
+
+.cta-title {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.cta-text {
+  font-size: 18px;
+  margin-top: 12px;
+  opacity: 0.95;
+}
+
+.cta-btn {
+  margin-top: 35px;
+  padding: 15px 42px;
+  font-size: 18px;
+  border-radius: 50px;
+
+  background: #ffffff;
+  color: var(--primary);
+  border: none;
+  font-weight: 600;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: all 0.4s ease;
+}
+
+.cta-btn:hover {
+  background: var(--accent);
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .cta-title {
+    font-size: 32px;
+  }
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideLeft 1s ease forwards;
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: slideRight 1s ease forwards;
+}
+
+.zoom-in {
+  opacity: 0;
+  transform: scale(0.92);
+  animation: zoomIn 0.9s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+  to { opacity: 1; transform: scale(1); }
+}
+/* ===============================
+   HERO SECTION – MOBILE FIX
+================================ */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 100svh; /* better than 100vh on mobile */
+    padding-top: 100px; /* space for navbar */
+    padding-bottom: 40px;
+
+    /* show full image instead of center crop */
+    background-position: top center;
+  }
+
+  .hero-title {
+    font-size: 40px;
+    line-height: 1.2;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+  }
+
+  .hero-date {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+}

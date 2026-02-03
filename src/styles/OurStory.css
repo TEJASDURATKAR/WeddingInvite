@@ -1,0 +1,138 @@
+/* ===============================
+   OUR STORY SECTION
+================================ */
+.ourstory-section {
+  padding: 120px 20px;
+  background:
+    radial-gradient(circle at top left, #f6e9ff 0%, transparent 40%),
+    radial-gradient(circle at bottom right, #fff0f6 0%, transparent 40%),
+    linear-gradient(180deg, var(--lavender), var(--ivory));
+  position: relative;
+  overflow: hidden;
+}
+
+/* floating romantic glow */
+.ourstory-section::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(183,110,121,0.3), transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(120px);
+  animation: floatGlow 10s ease-in-out infinite alternate;
+}
+
+/* ===============================
+   STORY ROW
+================================ */
+.story-row {
+  margin-top: 60px;
+}
+
+/* ===============================
+   STORY BOX
+================================ */
+.story-box {
+  background: rgba(255,255,255,0.85);
+  border-radius: 26px;
+  padding: 40px 35px;
+  margin-bottom: 40px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+  transition: all 0.5s ease;
+}
+
+.story-box:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 35px 70px rgba(183,110,121,0.35);
+}
+
+/* ===============================
+   STORY TITLES
+================================ */
+.story-box h3 {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  color: var(--secondary);
+  margin-bottom: 12px;
+}
+
+/* ===============================
+   STORY TEXT
+================================ */
+.story-box p {
+  font-size: 17px;
+  color: var(--muted-text);
+  line-height: 1.9;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .ourstory-section {
+    padding: 90px 15px;
+  }
+
+  .story-box {
+    padding: 30px 24px;
+  }
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideLeft 1s ease forwards;
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: slideRight 1s ease forwards;
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floatGlow {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}

@@ -1,0 +1,91 @@
+.footer-section {
+  background: linear-gradient(180deg, #2b0030, #1b001f);
+  color: #f3e9f1;
+  padding: 80px 20px 30px;
+}
+
+/* Top */
+.footer-top {
+  margin-bottom: 40px;
+}
+
+/* Brand */
+.footer-brand h3 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #b76e79;
+}
+
+.footer-brand h3 span {
+  color: #ffd6e0;
+}
+
+.footer-brand p {
+  margin-top: 15px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e0cfd8;
+}
+
+/* Links */
+.footer-links h5,
+.footer-info h5 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #ffd6e0;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  color: #e0cfd8;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #b76e79;
+  padding-left: 5px;
+}
+
+/* Info */
+.footer-info p {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #e0cfd8;
+}
+
+/* Bottom */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 20px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  margin: 0;
+  color: #cdbac5;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .footer-top {
+    text-align: center;
+  }
+
+  .footer-links ul li a:hover {
+    padding-left: 0;
+  }
+
+  .footer-section {
+    padding: 60px 15px 25px;
+  }
+}
